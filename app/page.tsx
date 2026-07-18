@@ -8,10 +8,18 @@ export default function DogSitterInstructionForm() {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+
+    const formData = new FormData(e.currentTarget);
+    const paymentMethod = formData.get("payment_method");
+
+    if (!paymentMethod) {
+      setStatus("Please select a payment method before submitting.");
+      return;
+    }
+
     setIsSubmitting(true);
     setStatus("Sending instructions...");
 
-    const formData = new FormData(e.currentTarget);
     formData.append("access_key", "e01847f3-9b79-41ff-86c7-b07cca510155"); 
 
     try {
