@@ -123,8 +123,9 @@ export default function DogSitterInstructionForm() {
                 <InlineInput label="Allergies" name="allergies" className="flex-grow md:w-1/2" />
               </div>
 
-              <div className="flex flex-col md:flex-row justify-end pt-2">
+              <div className="flex flex-col md:flex-row gap-4 md:gap-6 pt-2">
                 <InlineInput label="Owner Number" name="owner_number" className="w-full md:w-1/2" required />
+                <PaymentSelect label="Payment Method" name="payment_method" className="w-full md:w-1/2" required />
               </div>
             </div>
           </div>
@@ -287,6 +288,37 @@ function InlineInput({ label, name, className = "", required = false }: { label:
         required={required}
         className="min-w-0 flex-grow border-b-[1.5px] border-[#3a352c] bg-transparent px-1 pb-0 font-normal text-black outline-none focus:border-[#d47b25]"
       />
+    </div>
+  );
+}
+
+function PaymentSelect({ label, name, className = "", required = false }: { label: string, name: string, className?: string, required?: boolean }) {
+  return (
+    <div className={`flex w-full min-w-0 items-baseline font-bold text-[17px] ${className}`}>
+      <label className="mr-2 whitespace-nowrap shrink-0 text-[#3a352c]">{label}:</label>
+      <div className="relative min-w-0 flex-grow">
+        <select
+          name={name}
+          required={required}
+          defaultValue=""
+          className="w-full min-w-0 appearance-none border-b-[1.5px] border-[#3a352c] bg-transparent px-1 pr-8 pb-0 font-normal text-black outline-none focus:border-[#d47b25]"
+        >
+          <option value="" disabled hidden>
+            Select
+          </option>
+          <option value="BTC">BTC</option>
+          <option value="APPLE PAY">APPLE PAY</option>
+          <option value="CHIME">CHIME</option>
+          <option value="VENMO">VENMO</option>
+        </select>
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 20 20"
+          className="pointer-events-none absolute right-1 top-1/2 h-4 w-4 -translate-y-1/2 fill-current text-[#3a352c]"
+        >
+          <path d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.14l3.71-3.91a.75.75 0 1 1 1.08 1.04l-4.25 4.47a.75.75 0 0 1-1.08 0L5.21 8.27a.75.75 0 0 1 .02-1.06z" />
+        </svg>
+      </div>
     </div>
   );
 }
